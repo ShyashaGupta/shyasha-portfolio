@@ -3,6 +3,8 @@ export default async function handler(req, res) {
   // Support both Vercel's parsed query object and the raw Node request URL.
   const parsed = new URL(req.url || "/api/previews", "https://portfolio.invalid");
   const term = String((req.query && req.query.term) || parsed.searchParams.get("term") || "").trim();
+  const requestedCountry = String((req.query && req.query.country) || parsed.searchParams.get("country") || "US").toUpperCase();
+  const country = /^[A-Z]{2}$/.test(requestedCountry) ? requestedCountry : "US";
   if (!term || term.length > 160) {
     res.status(400).json({ error: "A valid search term is required." });
     return;
@@ -13,6 +15,7 @@ export default async function handler(req, res) {
     url.searchParams.set("entity", "song");
     url.searchParams.set("limit", "50");
     url.searchParams.set("term", term);
+    url.searchParams.set("country", country);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
     let upstream;

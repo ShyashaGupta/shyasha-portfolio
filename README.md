@@ -33,6 +33,7 @@ The iPod plays these five selected tracks, in this order:
 ### How previews work
 Each time the page loads, the browser asks the same-origin `/api/previews` Vercel function for song metadata. That function contacts Apple's public iTunes Search API server-side, avoiding browser CORS restrictions. If the API returns the original recording by the correct artist (covers, karaoke, remixes, live and instrumental-cover versions are rejected), the player uses Apple's own ~30-second preview and the single/album artwork from Apple's servers. Previews are streamed from Apple, never copied into this repository.
 
+- Butterfly also retries Apple's Denmark and UK storefronts if the default storefront has no exact Smile.dk preview. The player crossfades between available previews over about 2.2 seconds when moving to the next track.
 - If a preview or artwork can't be found or loaded, the song **stays in the playlist** with its correct title, artist and number, a numbered placeholder instead of artwork, and an honest "preview unavailable" message. Nothing else is played in its place.
 - Previews are chosen by Apple and are not edited, so **they may contain vocals**. Picking instrumental-only sections of a commercial recording would need audio you are licensed to edit.
 - Nothing autoplays. Browsers require a tap or key press before audio.
