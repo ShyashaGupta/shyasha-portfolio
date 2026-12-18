@@ -41,10 +41,10 @@ function tick(){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webki
    Preview metadata is fetched through the same-origin Vercel function to avoid browser CORS failures.
    Audio itself streams directly from Apple's preview CDN. */
 var TK=[
-{no:1,n:'Butterfly',a:'Smile.dk',core:'butterfly',al:['smile dk','smile.dk']},
+{no:1,n:'Butterfly',a:'Smile.dk',core:'butterfly',al:['smile dk','smile.dk','smile']},
 {no:2,n:'Feel Good Inc.',a:'Gorillaz',core:'feel good inc',al:['gorillaz']},
 {no:3,n:'Crazy',a:'Gnarls Barkley',core:'crazy',al:['gnarls barkley']},
-{no:4,n:'Around the World (La La La La La)',a:'ATC',core:'around the world la la la la la',al:['atc']},
+{no:4,n:'Around the World (La La La La La)',a:'ATC',core:'around the world',al:['atc','a touch of class']},
 {no:5,n:'Walking on a Dream',a:'Empire of the Sun',core:'walking on a dream',al:['empire of the sun']}
 ],
 API='/api/previews?term=',BAD=/karaoke|tribute|cover|remix|live|acoustic|instrumental|made famous|originally performed|lullaby|8-bit/i,
